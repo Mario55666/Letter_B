@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0d0f14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Geometría de la Letra Romana Clásica — B Mayúscula</title>
+<link rel="manifest" id="pwaManifest">
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0f14;--bg2:#141720;--bg3:#1a1d28;--bgH:#22263a;
+  --t1:#e8e6e1;--t2:#9a978f;--t3:#6b6860;
+  --gold:#d4a853;--copper:#e0855a;
+  --orange:#ffaa30;--brown:#e07a30;--dkbrown:#d4a030;
+  --blue:#5cc8ff;--mauve:#e090f5;--green:#30d980;
+  --goldL:#ffe040;--red:#ff3a42;--red2:#ff6644;
+  --magenta:#f055e0;--oliveG:#c8e840;--dkgreen:#70e855;
+  --purple:#b085f0;--pink:#ffbcc4;--gray:#a8aab0;
+  --cfBrown:#f09530;--accent:#6ee7b7;
+  --bdr:rgba(212,168,83,0.15);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--t1);min-height:100vh;overflow-x:hidden;scroll-behavior:smooth;}
+.hero{position:relative;padding:48px 24px 36px;text-align:center;overflow:hidden;border-bottom:1px solid var(--bdr);background:linear-gradient(170deg,rgba(212,168,83,0.07) 0%,rgba(201,122,219,0.04) 40%,transparent 70%);}
+.hero::before{content:'B';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Crimson Pro',serif;font-size:clamp(200px,30vw,380px);font-weight:700;color:rgba(212,168,83,0.04);pointer-events:none;line-height:1;}
+.hero-tag{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:3.5px;text-transform:uppercase;color:var(--gold);margin-bottom:12px;display:inline-flex;align-items:center;gap:8px;}
+.hero-tag .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:dotPulse 2s ease infinite;}
+@keyframes dotPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(22px,4vw,40px);font-weight:800;line-height:1.15;letter-spacing:-.5px;margin-bottom:8px;}
+.hero h1 span{background:linear-gradient(135deg,var(--gold),var(--copper));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-sub{font-family:'Crimson Pro',serif;font-size:clamp(14px,2vw,17px);font-style:italic;color:var(--t2);max-width:620px;margin:0 auto 20px;}
+.intro{max-width:820px;margin:0 auto;padding:0 20px;position:relative;z-index:1;}
+.intro-card{background:rgba(26,29,40,0.7);backdrop-filter:blur(12px);border:1px solid var(--bdr);border-radius:14px;padding:20px 24px;margin-bottom:16px;}
+.intro-card h3{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--gold);margin-bottom:8px;display:flex;align-items:center;gap:8px;}
+.intro-card p{font-size:13px;color:var(--t2);line-height:1.6;}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.legend{background:rgba(26,29,40,0.6);border:1px solid var(--bdr);border-radius:12px;padding:16px 20px;margin-top:12px;}
+.legend h4{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:10px;}
+.legend-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;}
+.legend-item{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--t2);}
+.legend-item .key{font-family:'JetBrains Mono',monospace;font-size:9px;background:var(--bg3);border:1px solid var(--bdr);border-radius:4px;padding:2px 6px;color:var(--gold);min-width:28px;text-align:center;}
+.legend-item svg{width:14px;height:14px;flex-shrink:0;stroke:var(--gold);}
+.main-container{display:grid;grid-template-columns:1fr 320px;gap:0;max-width:1440px;margin:0 auto;}
+.canvas-area{position:relative;padding:12px;display:flex;flex-direction:column;align-items:center;border-right:1px solid var(--bdr);background:repeating-linear-gradient(0deg,rgba(212,168,83,0.025) 0px,rgba(212,168,83,0.025) 1px,transparent 1px,transparent 50px),repeating-linear-gradient(90deg,rgba(212,168,83,0.025) 0px,rgba(212,168,83,0.025) 1px,transparent 1px,transparent 50px);}
+.canvas-wrapper{position:relative;width:100%;max-width:780px;cursor:crosshair;}
+.construction-svg{width:100%;height:auto;display:block;}
+.stage-indicator{position:absolute;top:6px;left:6px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--gold);background:rgba(13,15,20,0.9);padding:4px 10px;border-radius:5px;border:1px solid var(--bdr);z-index:10;}
+.magnifier{position:absolute;width:220px;height:220px;border-radius:50%;border:3px solid var(--gold);box-shadow:0 0 0 4px rgba(13,15,20,0.9),0 0 24px rgba(212,168,83,0.2),0 8px 32px rgba(0,0,0,0.6);pointer-events:none;display:none;z-index:50;overflow:hidden;background:var(--bg);}
+.magnifier-inner{position:absolute;top:0;left:0;transform-origin:0 0;}
+.mag-cross{position:absolute;top:50%;left:50%;width:16px;height:16px;transform:translate(-50%,-50%);pointer-events:none;z-index:2;}
+.mag-cross::before,.mag-cross::after{content:'';position:absolute;background:rgba(212,168,83,0.45);}
+.mag-cross::before{width:1px;height:100%;left:50%;}
+.mag-cross::after{height:1px;width:100%;top:50%;}
+.mag-label{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:600;color:var(--gold);background:rgba(13,15,20,0.92);padding:2px 7px;border-radius:4px;border:1px solid rgba(212,168,83,0.25);z-index:3;}
+.lens-controls{position:absolute;top:6px;right:6px;z-index:15;display:flex;gap:4px;}
+.lens-btn{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--gold);background:rgba(13,15,20,0.9);padding:5px 10px;border-radius:5px;border:1px solid var(--bdr);cursor:pointer;transition:all .2s;}
+.lens-btn:hover{border-color:var(--gold);}
+.lens-btn.active{background:var(--gold);color:var(--bg);}
+.zoom-btn{font-size:13px;font-weight:700;width:26px;height:26px;display:none;align-items:center;justify-content:center;padding:0;}
+.zoom-btn.show{display:flex;}
+.progress-c{width:100%;max-width:780px;margin-top:10px;height:3px;background:var(--bg3);border-radius:2px;overflow:hidden;}
+.progress-f{height:100%;background:linear-gradient(90deg,var(--gold),var(--copper));border-radius:2px;transition:width .5s ease;}
+.ctrl-row{display:flex;gap:5px;margin-top:10px;flex-wrap:wrap;justify-content:center;}
+.btn{font-family:'DM Sans',sans-serif;font-size:11px;font-weight:500;padding:6px 12px;border:1px solid var(--bdr);border-radius:5px;background:var(--bg3);color:var(--t2);cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:4px;}
+.btn:hover{background:var(--bgH);color:var(--t1);border-color:var(--gold);}
+.btn.active{background:var(--gold);color:var(--bg);border-color:var(--gold);}
+.btn svg{width:12px;height:12px;}
+.speed-ctrl{display:flex;align-items:center;gap:6px;margin-top:8px;justify-content:center;}
+.speed-lbl{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--t3);}
+.speed-slider{-webkit-appearance:none;width:140px;height:3px;background:var(--bg3);border-radius:2px;outline:none;}
+.speed-slider::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--gold);cursor:pointer;border:2px solid var(--bg);}
+.speed-val{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--gold);min-width:32px;}
+.sidebar{background:var(--bg2);overflow-y:auto;max-height:calc(100vh - 50px);position:sticky;top:0;}
+.sidebar::-webkit-scrollbar{width:3px;}
+.sidebar::-webkit-scrollbar-thumb{background:var(--bdr);border-radius:2px;}
+.s-sec{padding:12px;border-bottom:1px solid var(--bdr);}
+.s-title{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+.step-btn{display:flex;align-items:flex-start;gap:7px;width:100%;text-align:left;padding:7px 8px;border:1px solid transparent;border-radius:5px;background:transparent;color:var(--t2);cursor:pointer;transition:all .2s;margin-bottom:2px;font-family:'DM Sans',sans-serif;}
+.step-btn:hover{background:var(--bgH);border-color:var(--bdr);color:var(--t1);}
+.step-btn.active{background:rgba(212,168,83,0.08);border-color:var(--gold);color:var(--t1);}
+.sn{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:600;min-width:18px;height:18px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--bg3);color:var(--t3);flex-shrink:0;}
+.step-btn.active .sn,.step-btn.completed .sn{background:var(--gold);color:var(--bg);}
+.st{font-size:10px;font-weight:500;line-height:1.3;}
+.sd{font-size:9px;color:var(--t3);line-height:1.2;margin-top:1px;}
+.anat-list{list-style:none;}
+.anat-item{display:flex;align-items:flex-start;gap:6px;padding:5px 7px;border-radius:5px;cursor:pointer;transition:all .2s;margin-bottom:1px;}
+.anat-item:hover{background:var(--bgH);}
+.anat-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:3px;}
+.anat-label{font-size:10px;font-weight:500;line-height:1.2;}
+.anat-desc{font-size:8px;color:var(--t3);line-height:1.2;margin-top:1px;}
+.tip{position:fixed;background:rgba(13,15,20,0.96);border:1px solid var(--gold);border-radius:8px;padding:9px 12px;max-width:240px;z-index:1000;pointer-events:none;opacity:0;transition:opacity .2s;backdrop-filter:blur(12px);}
+.tip.on{opacity:1;}
+.tip-t{font-family:'Syne',sans-serif;font-size:11px;font-weight:600;color:var(--gold);margin-bottom:2px;}
+.tip-d{font-size:9px;color:var(--t2);line-height:1.4;}
+.hotspot{cursor:pointer;}
+.hs-p{animation:hsp 2s ease-in-out infinite;}
+@keyframes hsp{0%,100%{r:4;opacity:.9}50%{r:7;opacity:.5}}
+.hs-r{animation:hsr 2s ease-in-out infinite;}
+@keyframes hsr{0%{r:7;opacity:.5;stroke-width:1.5}50%{r:12;opacity:0;stroke-width:.5}100%{r:7;opacity:.5;stroke-width:1.5}}
+.cel{opacity:0;transition:opacity .4s ease;}
+.cel.vis{opacity:1;}
+.compass-circle{stroke-dasharray:1200;stroke-dashoffset:1200;}
+.compass-circle.drawing{animation:compassDraw var(--compass-dur,2.5s) ease-out forwards;}
+@keyframes compassDraw{to{stroke-dashoffset:0;}}
+.form-sec{padding:24px 20px;max-width:860px;margin:0 auto;}
+.form-sec h2{font-family:'Syne',sans-serif;font-size:20px;color:var(--gold);margin-bottom:4px;}
+.form-sec .fsub{font-size:12px;color:var(--t2);margin-bottom:16px;}
+.fgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:16px;}
+.ff label{display:block;font-size:10px;color:var(--t2);margin-bottom:3px;font-family:'JetBrains Mono',monospace;}
+.ff input,.ff textarea{width:100%;padding:7px 10px;background:var(--bg3);border:1px solid var(--bdr);border-radius:5px;color:var(--t1);font-family:'DM Sans',sans-serif;font-size:12px;outline:none;transition:border .2s;}
+.ff input:focus,.ff textarea:focus{border-color:var(--gold);}
+.ff textarea{resize:vertical;min-height:55px;}
+.qb{margin-bottom:12px;padding:12px;background:var(--bg2);border-radius:8px;border:1px solid var(--bdr);}
+.ql{font-size:11px;font-weight:600;color:var(--t1);margin-bottom:6px;display:block;}
+.qn{color:var(--gold);font-family:'JetBrains Mono',monospace;margin-right:4px;}
+.qo{display:flex;flex-direction:column;gap:3px;}
+.qopt{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--t2);cursor:pointer;padding:3px 6px;border-radius:4px;transition:background .2s;}
+.qopt:hover{background:var(--bgH);}
+.qopt input{accent-color:var(--gold);}
+.qfb{margin-top:8px;padding:7px 10px;border-radius:6px;font-size:11px;font-weight:600;display:none;}
+.qfb.ok{display:block;background:rgba(26,144,92,0.15);border:1px solid rgba(26,144,92,0.4);color:#1a905c;}
+.qfb.err{display:block;background:rgba(221,39,48,0.12);border:1px solid rgba(221,39,48,0.35);color:#dd2730;}
+.fa{display:flex;gap:10px;margin-top:16px;justify-content:center;flex-wrap:wrap;}
+.fbtn{font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;padding:10px 22px;border:none;border-radius:6px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:6px;}
+.fbtn.pri{background:var(--gold);color:var(--bg);}
+.fbtn.pri:hover{background:#e0b860;}
+.fbtn.sec{background:var(--bg3);color:var(--t1);border:1px solid var(--bdr);}
+.fbtn.sec:hover{border-color:var(--gold);}
+.footer{text-align:center;padding:16px;border-top:1px solid var(--bdr);font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--t3);}
+.footer a{color:var(--gold);text-decoration:none;}
+.install-banner{position:fixed;bottom:16px;right:16px;background:var(--bg3);border:1px solid var(--gold);border-radius:10px;padding:12px 16px;z-index:200;display:none;align-items:center;gap:10px;box-shadow:0 8px 32px rgba(0,0,0,0.5);}
+.install-banner .ibtn{background:var(--gold);color:var(--bg);border:none;padding:6px 14px;border-radius:5px;font-size:11px;font-weight:600;cursor:pointer;}
+.install-banner .iclose{background:none;border:none;color:var(--t3);font-size:16px;cursor:pointer;}
+@media(max-width:900px){.main-container{grid-template-columns:1fr;}.sidebar{max-height:none;position:static;}.canvas-area{border-right:none;border-bottom:1px solid var(--bdr);}.fgrid{grid-template-columns:1fr;}.intro-grid{grid-template-columns:1fr;}}
+@media print{body{background:#fff;color:#222;-webkit-print-color-adjust:exact;print-color-adjust:exact;}.ctrl-row,.speed-ctrl,.lens-controls,.magnifier,.sidebar,.hero,.intro,.legend,.install-banner{display:none!important;}.main-container{grid-template-columns:1fr!important;}.cel{opacity:1!important;}.canvas-area{border:none!important;padding:0!important;}.form-sec{break-before:page;}.qb{border:1px solid #ccc!important;background:#f9f9f9!important;}.ff input,.ff textarea{border:1px solid #aaa!important;background:#fff!important;color:#222!important;}.fbtn{display:none!important;}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-tag"><span class="dot"></span> Tipografía · 2026-I</div>
+  <h1>Geometría de la <span>Letra Romana Clásica</span></h1>
+  <p class="hero-sub">Construcción geométrica paso a paso de la B mayúscula — Capitalis Monumentalis. Coordenadas exactas extraídas de la lámina original de construcción.</p>
+  <div class="intro">
+    <div class="intro-grid">
+      <div class="intro-card">
+        <h3>📐 ¿Qué vas a aprender?</h3>
+        <p>La B romana se construye a partir del módulo cuadrado (470×470 u.) con 6 radios de circunferencia: dos para las serifas del asta (r=47), dos para los lóbulos exteriores (r=87 y r=131) y dos para los contrapunzones interiores (r=105). El lóbulo inferior siempre supera al superior.</p>
+      </div>
+      <div class="intro-card">
+        <h3>✒️ La B en la Capitalis Monumentalis</h3>
+        <p>El asta vertical sostiene dos panzas o lóbulos que generan contrapunzones cerrados. La junta de los lóbulos cae aproximadamente al 55% de la altura — el inferior resulta visiblemente mayor. Este canon fue fijado por Luca Pacioli (1509) y Alberto Durero (1525).</p>
+      </div>
+    </div>
+    <div class="legend">
+      <h4>⚡ Cómo usar este interactivo</h4>
+      <div class="legend-grid">
+        <div class="legend-item"><span class="key">→</span> Avanzar al siguiente paso</div>
+        <div class="legend-item"><span class="key">←</span> Retroceder un paso</div>
+        <div class="legend-item"><span class="key">P</span> Auto-play / pausa</div>
+        <div class="legend-item"><span class="key">L</span> Activar lupa (±zoom)</div>
+        <div class="legend-item"><span class="key">A</span> Mostrar anatomía</div>
+        <div class="legend-item"><span class="key">R</span> Reiniciar todo</div>
+        <div class="legend-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> Lupa para detalles de radios y serifas</div>
+        <div class="legend-item" style="color:var(--gold)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15"/></svg> Para volver a animar, actualiza el navegador</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="main-container">
+  <div class="canvas-area">
+    <div class="stage-indicator" id="stageLabel">Etapa 0 / 12</div>
+    <div class="lens-controls">
+      <button class="lens-btn zoom-btn" id="zoomOut" id="zoomOutBtn">−</button>
+      <button class="lens-btn" id="lensBtn" >🔍 Lupa</button>
+      <button class="lens-btn zoom-btn" id="zoomIn" id="zoomInBtn">+</button>
+    </div>
+
+    <div class="canvas-wrapper" id="cw">
+      <div class="magnifier" id="mag">
+        <div class="magnifier-inner" id="magI"></div>
+        <div class="mag-cross"></div>
+        <div class="mag-label" id="magL">×3</div>
+      </div>
+
+      <!--
+        ══════════════════════════════════════════════════════
+        SVG — Coordenadas extraídas directamente del archivo .ai
+        Sistema: AI usa Y negativo hacia abajo → SVG: y_svg = -y_ai
+        
+        Artboard AI: 0 a 765 (vertical) · 0 a 612 (horizontal)
+        ViewBox SVG: -140 20 900 800
+        
+        CUADRADO PRINCIPAL (Capa 1):
+          AI: (70.14, -146.93) → (541.44, -618.23)
+          SVG: x=70.14 y=146.93 w=471.30 h=471.30
+        
+        CUADRADO EXTERIOR (Capa 3):
+          AI: (-106.39, -29.03) → (718.39, -735.98)
+          SVG: x=-106.39 y=29.03 w=824.78 h=706.95
+        
+        RADIOS (centro y radio extraídos de arcos en capas 5-10):
+          R6 Serif inferior:  cx=163.56 cy=571.30 r=47.13
+          R5 Serif superior:  cx=163.56 cy=194.11 r=47.13
+          R4 Lóbulo inf ext:  cx=371.79 cy=486.95 r=131.31
+          R3 Lóbulo inf int:  cx=340.73 cy=483.54 r=105.45
+          R2 Lóbulo sup ext:  cx=306.04 cy=265.54 r=87.46
+          R1 Lóbulo sup int:  cx=328.51 cy=252.95 r=105.83
+        
+        LETRA TERMINADA (Capa 12): paths convertidos desde curveto AI
+        ══════════════════════════════════════════════════════
+      -->
+      <svg id="svg" class="construction-svg" viewBox="-140 0 900 820"
+           xmlns="http://www.w3.org/2000/svg">
+
+        <!-- ═══ GHOST LETTER B — visible en step 0 ═══ -->
+        <!-- Path extraído de Capa 12, Y invertido -->
+        <g id="letterGhost" style="fill-opacity:0.10;stroke-opacity:0.18;transition:fill-opacity .5s,stroke-opacity .5s">
+          <!-- Lóbulo inferior -->
+          <path d="M340.578 589.154 L254.066 589.532 L254.032 378.407
+                   C340.311 378.156 340.578 378.156 340.578 378.156
+                   C398.453 378.156 446.078 425.780 446.078 483.655
+                   C446.078 541.530 398.453 589.154 340.578 589.154 Z"
+            fill="var(--pink)" stroke="rgba(248,176,181,0.25)" stroke-width="1.5"/>
+          <!-- Lóbulo superior -->
+          <path d="M254.182 177.489 C280.376 177.491 306.347 177.380 306.347 177.380
+                   C354.063 177.380 393.328 216.645 393.328 264.361
+                   C393.328 312.077 354.063 351.342 306.347 351.342
+                   L302.438 351.687 L254.111 351.687
+                   L254.182 217.415 L254.182 177.489 Z"
+            fill="var(--pink)" stroke="rgba(248,176,181,0.25)" stroke-width="1.5"/>
+          <!-- Asta principal -->
+          <path d="M163.431 146.721 L324.351 146.721
+                   C386.416 147.077 434.293 194.955 434.293 253.138
+                   C434.293 304.991 396.267 349.621 345.071 357.853
+                   L371.442 355.831
+                   C443.479 355.831 502.755 415.108 502.755 487.144
+                   C502.755 558.974 442.463 617.759 370.634 618.059
+                   L163.450 618.107
+                   C163.494 618.107 163.537 618.107 163.581 618.107
+                   C189.400 618.107 210.647 596.861 210.647 571.041
+                   L210.647 193.896
+                   C210.647 168.077 189.400 146.831 163.581 146.831 Z"
+            fill="var(--pink)" stroke="rgba(248,176,181,0.25)" stroke-width="1.5"/>
+        </g>
+
+        <!-- ═══ STAGE 1: Cuadrado principal de la B ═══ -->
+        <!-- AI: (70.14,-146.93)→(541.44,-618.23) | SVG y=-y_ai -->
+        <g id="s1" class="cel">
+          <rect x="70.14" y="146.93" width="471.30" height="471.30"
+                fill="none" stroke="var(--orange)" stroke-width="2.2"/>
+          <!-- Etiqueta -->
+          <text x="290" y="140" font-family="JetBrains Mono,monospace" font-size="10"
+                fill="var(--orange)" text-anchor="middle">Cuadrado principal · 471.3 u.</text>
+        </g>
+
+                <!-- ═══ STAGE 2: Modulación interna — 68 segmentos exactos del .ai ═══ -->
+        <g id="s2" class="cel">
+          <!-- Lado derecho largo (naranja) -->
+          <line x1="555.882" y1="205.955" x2="526.426" y2="205.955" stroke="var(--orange)" stroke-width="1.8"/>
+          <line x1="555.882" y1="264.867" x2="526.426" y2="264.867" stroke="var(--orange)" stroke-width="1.8"/>
+          <line x1="555.882" y1="323.780" x2="526.426" y2="323.780" stroke="var(--orange)" stroke-width="1.8"/>
+          <line x1="555.882" y1="382.692" x2="526.426" y2="382.692" stroke="var(--orange)" stroke-width="1.8"/>
+          <line x1="555.882" y1="441.604" x2="526.426" y2="441.604" stroke="var(--orange)" stroke-width="1.8"/>
+          <line x1="555.882" y1="500.517" x2="526.426" y2="500.517" stroke="var(--orange)" stroke-width="1.8"/>
+          <line x1="555.882" y1="559.429" x2="526.426" y2="559.429" stroke="var(--orange)" stroke-width="1.8"/>
+          <!-- Lado derecho corto alternado (dkbrown) -->
+          <line x1="533.790" y1="176.505" x2="548.518" y2="176.505" stroke="var(--dkbrown)" stroke-width="1.8"/>
+          <line x1="533.790" y1="235.418" x2="548.518" y2="235.418" stroke="var(--dkbrown)" stroke-width="1.8"/>
+          <line x1="533.790" y1="294.330" x2="548.518" y2="294.330" stroke="var(--dkbrown)" stroke-width="1.8"/>
+          <line x1="533.790" y1="353.243" x2="548.518" y2="353.243" stroke="var(--dkbrown)" stroke-width="1.8"/>
+          <line x1="533.790" y1="412.155" x2="548.518" y2="412.155" stroke="var(--dkbrown)" stroke-width="1.8"/>
+          <line x1="533.790" y1="471.067" x2="548.518" y2="471.067" stroke="var(--dkbrown)" stroke-width="1.8"/>
+          <line x1="533.790" y1="529.980" x2="548.518" y2="529.980" stroke="var(--dkbrown)" stroke-width="1.8"/>
+          <line x1="533.790" y1="588.893" x2="548.518" y2="588.893" stroke="var(--dkbrown)" stroke-width="1.8"/>
+          <!-- Superior largo (cfBrown) -->
+          <line x1="482.494" y1="160.676" x2="482.494" y2="131.219" stroke="var(--cfBrown)" stroke-width="1.8"/>
+          <line x1="423.582" y1="160.676" x2="423.582" y2="131.219" stroke="var(--cfBrown)" stroke-width="1.8"/>
+          <line x1="364.670" y1="160.676" x2="364.670" y2="131.219" stroke="var(--cfBrown)" stroke-width="1.8"/>
+          <line x1="305.757" y1="160.676" x2="305.757" y2="131.219" stroke="var(--cfBrown)" stroke-width="1.8"/>
+          <line x1="246.845" y1="160.676" x2="246.845" y2="131.219" stroke="var(--cfBrown)" stroke-width="1.8"/>
+          <line x1="187.932" y1="160.676" x2="187.932" y2="131.219" stroke="var(--cfBrown)" stroke-width="1.8"/>
+          <line x1="129.019" y1="160.676" x2="129.019" y2="131.219" stroke="var(--cfBrown)" stroke-width="1.8"/>
+          <!-- Superior corto alternado (purple) -->
+          <line x1="511.943" y1="138.583" x2="511.943" y2="153.312" stroke="var(--purple)" stroke-width="1.8"/>
+          <line x1="453.031" y1="138.584" x2="453.031" y2="153.312" stroke="var(--purple)" stroke-width="1.8"/>
+          <line x1="394.119" y1="138.584" x2="394.119" y2="153.312" stroke="var(--purple)" stroke-width="1.8"/>
+          <line x1="335.206" y1="138.583" x2="335.206" y2="153.312" stroke="var(--purple)" stroke-width="1.8"/>
+          <line x1="276.294" y1="138.583" x2="276.294" y2="153.312" stroke="var(--purple)" stroke-width="1.8"/>
+          <line x1="217.381" y1="138.584" x2="217.381" y2="153.312" stroke="var(--purple)" stroke-width="1.8"/>
+          <line x1="158.469" y1="138.584" x2="158.469" y2="153.312" stroke="var(--purple)" stroke-width="1.8"/>
+          <line x1="99.556"  y1="138.584" x2="99.556"  y2="153.312" stroke="var(--purple)" stroke-width="1.8"/>
+          <!-- Lado izquierdo largo (orange) -->
+          <line x1="83.873" y1="205.955" x2="54.417" y2="205.955" stroke="var(--orange)" stroke-width="1.8"/>
+          <line x1="83.873" y1="264.867" x2="54.417" y2="264.867" stroke="var(--orange)" stroke-width="1.8"/>
+          <line x1="83.873" y1="323.780" x2="54.417" y2="323.780" stroke="var(--orange)" stroke-width="1.8"/>
+          <line x1="83.873" y1="382.692" x2="54.417" y2="382.692" stroke="var(--orange)" stroke-width="1.8"/>
+          <line x1="83.873" y1="441.604" x2="54.417" y2="441.604" stroke="var(--orange)" stroke-width="1.8"/>
+          <line x1="83.873" y1="500.517" x2="54.417" y2="500.517" stroke="var(--orange)" stroke-width="1.8"/>
+          <line x1="83.873" y1="559.429" x2="54.417" y2="559.429" stroke="var(--orange)" stroke-width="1.8"/>
+          <!-- Lado izquierdo corto alternado (dkbrown) -->
+          <line x1="61.781" y1="176.505" x2="76.509" y2="176.505" stroke="var(--dkbrown)" stroke-width="1.8"/>
+          <line x1="61.781" y1="235.418" x2="76.509" y2="235.418" stroke="var(--dkbrown)" stroke-width="1.8"/>
+          <line x1="61.781" y1="294.330" x2="76.509" y2="294.330" stroke="var(--dkbrown)" stroke-width="1.8"/>
+          <line x1="61.781" y1="353.243" x2="76.509" y2="353.243" stroke="var(--dkbrown)" stroke-width="1.8"/>
+          <line x1="61.781" y1="412.155" x2="76.509" y2="412.155" stroke="var(--dkbrown)" stroke-width="1.8"/>
+          <line x1="61.781" y1="471.067" x2="76.509" y2="471.067" stroke="var(--dkbrown)" stroke-width="1.8"/>
+          <line x1="61.781" y1="529.980" x2="76.509" y2="529.980" stroke="var(--dkbrown)" stroke-width="1.8"/>
+          <line x1="61.781" y1="588.893" x2="76.509" y2="588.893" stroke="var(--dkbrown)" stroke-width="1.8"/>
+          <!-- Inferior largo (cfBrown) -->
+          <line x1="482.494" y1="635.209" x2="482.494" y2="605.753" stroke="var(--cfBrown)" stroke-width="1.8"/>
+          <line x1="423.582" y1="635.209" x2="423.582" y2="605.753" stroke="var(--cfBrown)" stroke-width="1.8"/>
+          <line x1="364.670" y1="635.209" x2="364.670" y2="605.753" stroke="var(--cfBrown)" stroke-width="1.8"/>
+          <line x1="305.757" y1="635.209" x2="305.757" y2="605.753" stroke="var(--cfBrown)" stroke-width="1.8"/>
+          <line x1="246.845" y1="635.209" x2="246.845" y2="605.753" stroke="var(--cfBrown)" stroke-width="1.8"/>
+          <line x1="187.932" y1="635.209" x2="187.932" y2="605.753" stroke="var(--cfBrown)" stroke-width="1.8"/>
+          <line x1="129.019" y1="635.209" x2="129.019" y2="605.753" stroke="var(--cfBrown)" stroke-width="1.8"/>
+          <!-- Inferior corto alternado (purple) -->
+          <line x1="511.943" y1="613.117" x2="511.943" y2="627.845" stroke="var(--purple)" stroke-width="1.8"/>
+          <line x1="453.031" y1="613.117" x2="453.031" y2="627.845" stroke="var(--purple)" stroke-width="1.8"/>
+          <line x1="394.119" y1="613.117" x2="394.119" y2="627.845" stroke="var(--purple)" stroke-width="1.8"/>
+          <line x1="335.206" y1="613.117" x2="335.206" y2="627.845" stroke="var(--purple)" stroke-width="1.8"/>
+          <line x1="276.294" y1="613.117" x2="276.294" y2="627.845" stroke="var(--purple)" stroke-width="1.8"/>
+          <line x1="217.381" y1="613.117" x2="217.381" y2="627.845" stroke="var(--purple)" stroke-width="1.8"/>
+          <line x1="158.469" y1="613.117" x2="158.469" y2="627.845" stroke="var(--purple)" stroke-width="1.8"/>
+          <line x1="99.556"  y1="613.117" x2="99.556"  y2="627.845" stroke="var(--purple)" stroke-width="1.8"/>
+          <!-- Esquinas internas del cuadrado principal (cruces) -->
+          <line x1="556.008" y1="146.495" x2="526.552" y2="146.495" stroke="var(--gold)" stroke-width="1.8"/>
+          <line x1="541.280" y1="161.223" x2="541.280" y2="131.766" stroke="var(--gold)" stroke-width="1.8"/>
+          <line x1="69.145"  y1="161.223" x2="69.145"  y2="131.766" stroke="var(--gold)" stroke-width="1.8"/>
+          <line x1="83.873"  y1="146.495" x2="54.417"  y2="146.495" stroke="var(--gold)" stroke-width="1.8"/>
+          <line x1="83.873"  y1="619.411" x2="54.417"  y2="619.411" stroke="var(--gold)" stroke-width="1.8"/>
+          <line x1="69.145"  y1="634.139" x2="69.145"  y2="604.683" stroke="var(--gold)" stroke-width="1.8"/>
+          <line x1="556.287" y1="619.411" x2="526.831" y2="619.411" stroke="var(--gold)" stroke-width="1.8"/>
+          <line x1="541.559" y1="634.139" x2="541.559" y2="604.683" stroke="var(--gold)" stroke-width="1.8"/>
+        </g>
+
+        <!-- ═══ STAGE 3: Cuadrado exterior de apoyo ═══ -->
+        <!-- AI: (-106.39,-29.03)→(718.39,-735.98) | SVG y invertido -->
+        <g id="s3" class="cel">
+          <rect x="-106.388" y="29.028" width="824.778" height="706.950"
+                fill="none" stroke="var(--brown)" stroke-width="1.8"/>
+          <!-- Cruces en las 4 esquinas -->
+          <line x1="-126.388" y1="29.028" x2="-86.388" y2="29.028" stroke="var(--brown)" stroke-width="1.8"/>
+          <line x1="-106.388" y1="9.028"  x2="-106.388" y2="49.028"  stroke="var(--brown)" stroke-width="1.8"/>
+          <line x1="698.390"  y1="29.028" x2="738.390"  y2="29.028" stroke="var(--brown)" stroke-width="1.8"/>
+          <line x1="718.390"  y1="9.028"  x2="718.390"  y2="49.028"  stroke="var(--brown)" stroke-width="1.8"/>
+          <line x1="-126.388" y1="735.978" x2="-86.388" y2="735.978" stroke="var(--brown)" stroke-width="1.8"/>
+          <line x1="-106.388" y1="715.978" x2="-106.388" y2="755.978" stroke="var(--brown)" stroke-width="1.8"/>
+          <line x1="698.390"  y1="735.978" x2="738.390"  y2="735.978" stroke="var(--brown)" stroke-width="1.8"/>
+          <line x1="718.390"  y1="715.978" x2="718.390"  y2="755.978" stroke="var(--brown)" stroke-width="1.8"/>
+          <text x="300" y="22" font-family="JetBrains Mono,monospace" font-size="9"
+                fill="var(--brown)" text-anchor="middle">Cuadrado exterior de apoyo</text>
+        </g>
+
+                <!-- ═══ STAGE 4: Modulación externa — 108 segmentos exactos del .ai ═══ -->
+        <g id="s4" class="cel">
+          <!-- Esquinas (gold) -->
+          <line x1="-91.573"  y1="736.140" x2="-121.030" y2="736.140" stroke="var(--gold)" stroke-width="1.8"/>
+          <line x1="-106.479" y1="750.836" x2="-106.479" y2="721.380" stroke="var(--gold)" stroke-width="1.8"/>
+          <line x1="-91.573"  y1="29.130"  x2="-121.030" y2="29.130"  stroke="var(--gold)" stroke-width="1.8"/>
+          <line x1="-106.300" y1="43.685"  x2="-106.300" y2="14.229"  stroke="var(--gold)" stroke-width="1.8"/>
+          <line x1="733.030"  y1="29.118"  x2="703.573"  y2="29.118"  stroke="var(--gold)" stroke-width="1.8"/>
+          <line x1="718.444"  y1="43.630"  x2="718.444"  y2="14.173"  stroke="var(--gold)" stroke-width="1.8"/>
+          <line x1="718.516"  y1="750.836" x2="718.516"  y2="721.380" stroke="var(--gold)" stroke-width="1.8"/>
+          <line x1="733.017"  y1="736.122" x2="703.560"  y2="736.122" stroke="var(--gold)" stroke-width="1.8"/>
+          <!-- Lado izquierdo exterior largo (rojo) -->
+          <line x1="-91.529"  y1="88.103"  x2="-120.986" y2="88.103"  stroke="var(--red)" stroke-width="1.8"/>
+          <line x1="-91.529"  y1="147.016" x2="-120.986" y2="147.016" stroke="var(--red)" stroke-width="1.8"/>
+          <line x1="-91.529"  y1="205.928" x2="-120.986" y2="205.928" stroke="var(--red)" stroke-width="1.8"/>
+          <line x1="-91.529"  y1="264.840" x2="-120.986" y2="264.840" stroke="var(--red)" stroke-width="1.8"/>
+          <line x1="-91.529"  y1="323.753" x2="-120.986" y2="323.753" stroke="var(--red)" stroke-width="1.8"/>
+          <line x1="-91.529"  y1="382.665" x2="-120.986" y2="382.665" stroke="var(--red)" stroke-width="1.8"/>
+          <line x1="-91.529"  y1="441.578" x2="-120.986" y2="441.578" stroke="var(--red)" stroke-width="1.8"/>
+          <line x1="-91.529"  y1="500.490" x2="-120.986" y2="500.490" stroke="var(--red)" stroke-width="1.8"/>
+          <line x1="-91.529"  y1="559.403" x2="-120.986" y2="559.403" stroke="var(--red)" stroke-width="1.8"/>
+          <line x1="-91.529"  y1="618.315" x2="-120.986" y2="618.315" stroke="var(--red)" stroke-width="1.8"/>
+          <line x1="-91.529"  y1="677.228" x2="-120.986" y2="677.228" stroke="var(--red)" stroke-width="1.8"/>
+          <!-- Lado izquierdo corto alternado (magenta) -->
+          <line x1="-113.622" y1="117.566" x2="-98.894"  y2="117.566" stroke="var(--magenta)" stroke-width="1.8"/>
+          <line x1="-113.622" y1="176.479" x2="-98.894"  y2="176.479" stroke="var(--magenta)" stroke-width="1.8"/>
+          <line x1="-113.622" y1="235.391" x2="-98.894"  y2="235.391" stroke="var(--magenta)" stroke-width="1.8"/>
+          <line x1="-113.622" y1="294.304" x2="-98.894"  y2="294.304" stroke="var(--magenta)" stroke-width="1.8"/>
+          <line x1="-113.622" y1="353.216" x2="-98.894"  y2="353.216" stroke="var(--magenta)" stroke-width="1.8"/>
+          <line x1="-113.622" y1="412.129" x2="-98.894"  y2="412.129" stroke="var(--magenta)" stroke-width="1.8"/>
+          <line x1="-113.622" y1="471.041" x2="-98.894"  y2="471.041" stroke="var(--magenta)" stroke-width="1.8"/>
+          <line x1="-113.622" y1="529.953" x2="-98.894"  y2="529.953" stroke="var(--magenta)" stroke-width="1.8"/>
+          <line x1="-113.622" y1="588.866" x2="-98.894"  y2="588.866" stroke="var(--magenta)" stroke-width="1.8"/>
+          <line x1="-113.622" y1="647.779" x2="-98.894"  y2="647.779" stroke="var(--magenta)" stroke-width="1.8"/>
+          <line x1="-113.622" y1="706.691" x2="-98.894"  y2="706.691" stroke="var(--magenta)" stroke-width="1.8"/>
+          <line x1="-113.622" y1="58.593"  x2="-98.894"  y2="58.593"  stroke="var(--magenta)" stroke-width="1.8"/>
+          <!-- Inferior exterior largo (oliva) -->
+          <line x1="541.563" y1="749.176" x2="541.563" y2="719.719" stroke="var(--oliveG)" stroke-width="1.8"/>
+          <line x1="482.651" y1="749.176" x2="482.651" y2="719.719" stroke="var(--oliveG)" stroke-width="1.8"/>
+          <line x1="423.738" y1="749.176" x2="423.738" y2="719.719" stroke="var(--oliveG)" stroke-width="1.8"/>
+          <line x1="364.826" y1="749.176" x2="364.826" y2="719.719" stroke="var(--oliveG)" stroke-width="1.8"/>
+          <line x1="305.914" y1="749.176" x2="305.914" y2="719.719" stroke="var(--oliveG)" stroke-width="1.8"/>
+          <line x1="247.001" y1="749.176" x2="247.001" y2="719.719" stroke="var(--oliveG)" stroke-width="1.8"/>
+          <line x1="188.089" y1="749.176" x2="188.089" y2="719.719" stroke="var(--oliveG)" stroke-width="1.8"/>
+          <line x1="129.176" y1="749.176" x2="129.176" y2="719.719" stroke="var(--oliveG)" stroke-width="1.8"/>
+          <line x1="70.264"  y1="749.176" x2="70.264"  y2="719.719" stroke="var(--oliveG)" stroke-width="1.8"/>
+          <line x1="11.351"  y1="749.176" x2="11.351"  y2="719.719" stroke="var(--oliveG)" stroke-width="1.8"/>
+          <line x1="-47.561" y1="749.176" x2="-47.561" y2="719.719" stroke="var(--oliveG)" stroke-width="1.8"/>
+          <!-- Inferior corto alternado (green) -->
+          <line x1="512.100" y1="727.168" x2="512.100" y2="741.896" stroke="var(--green)" stroke-width="1.8"/>
+          <line x1="453.188" y1="727.168" x2="453.188" y2="741.896" stroke="var(--green)" stroke-width="1.8"/>
+          <line x1="394.275" y1="727.168" x2="394.275" y2="741.896" stroke="var(--green)" stroke-width="1.8"/>
+          <line x1="335.363" y1="727.168" x2="335.363" y2="741.896" stroke="var(--green)" stroke-width="1.8"/>
+          <line x1="276.450" y1="727.168" x2="276.450" y2="741.896" stroke="var(--green)" stroke-width="1.8"/>
+          <line x1="217.538" y1="727.168" x2="217.538" y2="741.896" stroke="var(--green)" stroke-width="1.8"/>
+          <line x1="158.625" y1="727.168" x2="158.625" y2="741.896" stroke="var(--green)" stroke-width="1.8"/>
+          <line x1="99.713"  y1="727.168" x2="99.713"  y2="741.896" stroke="var(--green)" stroke-width="1.8"/>
+          <line x1="40.801"  y1="727.168" x2="40.801"  y2="741.896" stroke="var(--green)" stroke-width="1.8"/>
+          <line x1="-18.112" y1="727.168" x2="-18.112" y2="741.896" stroke="var(--green)" stroke-width="1.8"/>
+          <line x1="-77.025" y1="727.168" x2="-77.025" y2="741.896" stroke="var(--green)" stroke-width="1.8"/>
+          <line x1="571.073" y1="727.168" x2="571.073" y2="741.896" stroke="var(--green)" stroke-width="1.8"/>
+          <line x1="659.552" y1="749.176" x2="659.552" y2="719.719" stroke="var(--oliveG)" stroke-width="1.8"/>
+          <line x1="600.640" y1="749.176" x2="600.640" y2="719.719" stroke="var(--oliveG)" stroke-width="1.8"/>
+          <line x1="630.089" y1="727.168" x2="630.089" y2="741.896" stroke="var(--green)" stroke-width="1.8"/>
+          <line x1="689.062" y1="727.168" x2="689.062" y2="741.896" stroke="var(--green)" stroke-width="1.8"/>
+          <!-- Lado derecho exterior largo (orange) -->
+          <line x1="733.028" y1="88.103"  x2="703.572" y2="88.103"  stroke="var(--orange)" stroke-width="1.8"/>
+          <line x1="733.028" y1="147.016" x2="703.572" y2="147.016" stroke="var(--orange)" stroke-width="1.8"/>
+          <line x1="733.028" y1="205.928" x2="703.572" y2="205.928" stroke="var(--orange)" stroke-width="1.8"/>
+          <line x1="733.028" y1="264.840" x2="703.572" y2="264.840" stroke="var(--orange)" stroke-width="1.8"/>
+          <line x1="733.028" y1="323.753" x2="703.572" y2="323.753" stroke="var(--orange)" stroke-width="1.8"/>
+          <line x1="733.028" y1="382.665" x2="703.572" y2="382.665" stroke="var(--orange)" stroke-width="1.8"/>
+          <line x1="733.028" y1="441.578" x2="703.572" y2="441.578" stroke="var(--orange)" stroke-width="1.8"/>
+          <line x1="733.028" y1="500.490" x2="703.572" y2="500.490" stroke="var(--orange)" stroke-width="1.8"/>
+          <line x1="733.028" y1="559.403" x2="703.572" y2="559.403" stroke="var(--orange)" stroke-width="1.8"/>
+          <line x1="733.028" y1="618.315" x2="703.572" y2="618.315" stroke="var(--orange)" stroke-width="1.8"/>
+          <line x1="733.028" y1="677.228" x2="703.572" y2="677.228" stroke="var(--orange)" stroke-width="1.8"/>
+          <!-- Lado derecho corto alternado (cfBrown) -->
+          <line x1="711.020" y1="117.566" x2="725.749" y2="117.566" stroke="var(--cfBrown)" stroke-width="1.8"/>
+          <line x1="711.020" y1="176.479" x2="725.749" y2="176.479" stroke="var(--cfBrown)" stroke-width="1.8"/>
+          <line x1="711.020" y1="235.391" x2="725.749" y2="235.391" stroke="var(--cfBrown)" stroke-width="1.8"/>
+          <line x1="711.020" y1="294.304" x2="725.749" y2="294.304" stroke="var(--cfBrown)" stroke-width="1.8"/>
+          <line x1="711.020" y1="353.216" x2="725.749" y2="353.216" stroke="var(--cfBrown)" stroke-width="1.8"/>
+          <line x1="711.020" y1="412.129" x2="725.749" y2="412.129" stroke="var(--cfBrown)" stroke-width="1.8"/>
+          <line x1="711.020" y1="471.041" x2="725.749" y2="471.041" stroke="var(--cfBrown)" stroke-width="1.8"/>
+          <line x1="711.020" y1="529.953" x2="725.749" y2="529.953" stroke="var(--cfBrown)" stroke-width="1.8"/>
+          <line x1="711.020" y1="588.866" x2="725.749" y2="588.866" stroke="var(--cfBrown)" stroke-width="1.8"/>
+          <line x1="711.020" y1="647.779" x2="725.749" y2="647.779" stroke="var(--cfBrown)" stroke-width="1.8"/>
+          <line x1="711.020" y1="706.691" x2="725.749" y2="706.691" stroke="var(--cfBrown)" stroke-width="1.8"/>
+          <line x1="711.020" y1="58.593"  x2="725.749" y2="58.593"  stroke="var(--cfBrown)" stroke-width="1.8"/>
+          <!-- Superior exterior largo (blue) -->
+          <line x1="541.563" y1="43.656" x2="541.563" y2="14.200" stroke="var(--blue)" stroke-width="1.8"/>
+          <line x1="482.651" y1="43.656" x2="482.651" y2="14.200" stroke="var(--blue)" stroke-width="1.8"/>
+          <line x1="423.738" y1="43.656" x2="423.738" y2="14.200" stroke="var(--blue)" stroke-width="1.8"/>
+          <line x1="364.826" y1="43.656" x2="364.826" y2="14.200" stroke="var(--blue)" stroke-width="1.8"/>
+          <line x1="305.914" y1="43.656" x2="305.914" y2="14.200" stroke="var(--blue)" stroke-width="1.8"/>
+          <line x1="247.001" y1="43.656" x2="247.001" y2="14.200" stroke="var(--blue)" stroke-width="1.8"/>
+          <line x1="188.089" y1="43.656" x2="188.089" y2="14.200" stroke="var(--blue)" stroke-width="1.8"/>
+          <line x1="129.176" y1="43.656" x2="129.176" y2="14.200" stroke="var(--blue)" stroke-width="1.8"/>
+          <line x1="70.264"  y1="43.656" x2="70.264"  y2="14.200" stroke="var(--blue)" stroke-width="1.8"/>
+          <line x1="11.351"  y1="43.656" x2="11.351"  y2="14.200" stroke="var(--blue)" stroke-width="1.8"/>
+          <line x1="-47.561" y1="43.656" x2="-47.561" y2="14.200" stroke="var(--blue)" stroke-width="1.8"/>
+          <!-- Superior corto alternado (goldL) -->
+          <line x1="512.100" y1="21.648" x2="512.100" y2="36.376" stroke="var(--goldL)" stroke-width="1.8"/>
+          <line x1="453.188" y1="21.648" x2="453.188" y2="36.376" stroke="var(--goldL)" stroke-width="1.8"/>
+          <line x1="394.275" y1="21.648" x2="394.275" y2="36.376" stroke="var(--goldL)" stroke-width="1.8"/>
+          <line x1="335.363" y1="21.648" x2="335.363" y2="36.376" stroke="var(--goldL)" stroke-width="1.8"/>
+          <line x1="276.450" y1="21.648" x2="276.450" y2="36.376" stroke="var(--goldL)" stroke-width="1.8"/>
+          <line x1="217.538" y1="21.648" x2="217.538" y2="36.376" stroke="var(--goldL)" stroke-width="1.8"/>
+          <line x1="158.625" y1="21.648" x2="158.625" y2="36.376" stroke="var(--goldL)" stroke-width="1.8"/>
+          <line x1="99.713"  y1="21.648" x2="99.713"  y2="36.376" stroke="var(--goldL)" stroke-width="1.8"/>
+          <line x1="40.801"  y1="21.648" x2="40.801"  y2="36.376" stroke="var(--goldL)" stroke-width="1.8"/>
+          <line x1="-18.112" y1="21.648" x2="-18.112" y2="36.376" stroke="var(--goldL)" stroke-width="1.8"/>
+          <line x1="-77.025" y1="21.648" x2="-77.025" y2="36.376" stroke="var(--goldL)" stroke-width="1.8"/>
+          <line x1="571.073" y1="21.648" x2="571.073" y2="36.376" stroke="var(--goldL)" stroke-width="1.8"/>
+          <line x1="659.552" y1="43.656" x2="659.552" y2="14.200" stroke="var(--blue)" stroke-width="1.8"/>
+          <line x1="600.640" y1="43.656" x2="600.640" y2="14.200" stroke="var(--blue)" stroke-width="1.8"/>
+          <line x1="630.089" y1="21.648" x2="630.089" y2="36.376" stroke="var(--goldL)" stroke-width="1.8"/>
+          <line x1="689.062" y1="21.648" x2="689.062" y2="36.376" stroke="var(--goldL)" stroke-width="1.8"/>
+        </g>
+
+        <!-- ═══ STAGE 5: Radio 6 — Serif inferior (cx=163.56, cy=571.30, r=47.13) ═══ -->
+        <!-- Extraído de Capa 5: arco en y=-571.30, curveto confirma r≈47 -->
+        <g id="s5" class="cel">
+          <!-- Diagonales guía de la capa 5: AI (112.30,-639.89)→(490.51,-135.38) y (-110.44,-34.11)→(247.04,-736.02) -->
+          <line x1="112.297" y1="639.890" x2="490.513" y2="135.380" stroke="var(--green)" stroke-width="1.5" stroke-dasharray="5 3"/>
+          <line x1="-110.437" y1="34.108"  x2="247.044" y2="736.015" stroke="var(--green)" stroke-width="1.5" stroke-dasharray="5 3"/>
+          <!-- Centro -->
+          <circle cx="163.557" cy="571.304" r="3" fill="var(--green)" opacity="0.9"/>
+          <!-- Ejes del centro -->
+          <line x1="147.448" y1="571.363" x2="179.667" y2="571.245" stroke="var(--green)" stroke-width="1.5"/>
+          <line x1="163.498" y1="555.195" x2="163.616" y2="587.414" stroke="var(--green)" stroke-width="1.5"/>
+          <!-- Flecha etiqueta -->
+          <line x1="163.557" y1="571.304" x2="210.687" y2="571.304" stroke="var(--green)" stroke-width="2.2"/>
+          <polygon points="208,567 216,571 208,575" fill="var(--green)"/>
+          <text x="220" y="567" font-family="JetBrains Mono,monospace" font-size="9" fill="var(--green)">R6 · r=47 · Serif inf.</text>
+          <!-- Círculo compás Radio 6 (serif inferior) -->
+          <circle class="compass-circle" style="--compass-dur:1.8s"
+                  cx="163.557" cy="571.304" r="47.13"
+                  fill="none" stroke="var(--green)" stroke-width="2.2" opacity="1"/>
+          <!-- Gran círculo exterior del radio -->
+          <circle class="compass-circle" style="--compass-dur:2.2s"
+                  cx="163.557" cy="571.304" r="94.26"
+                  fill="none" stroke="var(--green)" stroke-width="1.5" stroke-dasharray="4 4" opacity="1"/>
+        </g>
+
+        <!-- ═══ STAGE 6: Radio 5 — Serif superior (cx=163.56, cy=194.11, r=47.13) ═══ -->
+        <!-- Capa 6: AI center (163.56,-194.11), arcos confirman r=47.13 -->
+        <g id="s6" class="cel">
+          <!-- Diagonales guía Capa 6: (-123.01,-50.71)→(740.40,-482.18) y (246.37,-28.49)→(-107.93,-735.56) -->
+          <line x1="-123.010" y1="50.710"  x2="740.397" y2="482.184" stroke="var(--orange)" stroke-width="1.5" stroke-dasharray="5 3"/>
+          <line x1="246.368"  y1="28.487"  x2="-107.933" y2="735.563" stroke="var(--orange)" stroke-width="1.5" stroke-dasharray="5 3"/>
+          <!-- Centro -->
+          <circle cx="163.559" cy="194.109" r="3" fill="var(--orange)" opacity="0.9"/>
+          <line x1="147.477" y1="194.018" x2="179.665" y2="194.030" stroke="var(--orange)" stroke-width="1.5"/>
+          <line x1="163.580" y1="177.978" x2="163.499" y2="210.197" stroke="var(--orange)" stroke-width="1.5"/>
+          <!-- Flecha etiqueta -->
+          <line x1="163.559" y1="194.109" x2="210.689" y2="194.109" stroke="var(--orange)" stroke-width="2.2"/>
+          <polygon points="208,190 216,194 208,198" fill="var(--orange)"/>
+          <text x="220" y="190" font-family="JetBrains Mono,monospace" font-size="9" fill="var(--orange)">R5 · r=47 · Serif sup.</text>
+          <!-- Círculo compás Radio 5 (serif superior) -->
+          <circle class="compass-circle" style="--compass-dur:1.8s"
+                  cx="163.559" cy="194.109" r="47.13"
+                  fill="none" stroke="var(--orange)" stroke-width="2.2" opacity="1"/>
+          <circle class="compass-circle" style="--compass-dur:2.2s"
+                  cx="163.559" cy="194.109" r="94.26"
+                  fill="none" stroke="var(--orange)" stroke-width="1.5" stroke-dasharray="4 4" opacity="1"/>
+        </g>
+
+        <!-- ═══ STAGE 7: Radio 4 — Lóbulo inferior exterior (cx=371.79, cy=486.95, r=131.31) ═══ -->
+        <!-- Capa 7: center (371.79,-486.95) arco c (503.09,-486.95) → r=131.30 -->
+        <g id="s7" class="cel">
+          <!-- Diagonales Capa 7: (579.07,-359.76)→(145.08,-627.15) y (-162.58,-238.04)→(750.69,-662.81) -->
+          <line x1="579.074" y1="359.759" x2="145.084" y2="627.154" stroke="var(--blue)" stroke-width="1.5" stroke-dasharray="5 3"/>
+          <line x1="-162.584" y1="238.035" x2="750.690" y2="662.814" stroke="var(--blue)" stroke-width="1.5" stroke-dasharray="5 3"/>
+          <!-- Centro -->
+          <circle cx="371.788" cy="486.953" r="3.5" fill="var(--blue)" opacity="0.9"/>
+          <line x1="355.678" y1="486.752" x2="387.897" y2="486.842" stroke="var(--blue)" stroke-width="1.5"/>
+          <line x1="372.009" y1="470.843" x2="372.009" y2="503.062" stroke="var(--blue)" stroke-width="1.5"/>
+          <!-- Flecha etiqueta -->
+          <line x1="371.788" y1="486.953" x2="503.089" y2="486.953" stroke="var(--blue)" stroke-width="2.2"/>
+          <polygon points="501,483 509,487 501,491" fill="var(--blue)"/>
+          <text x="515" y="483" font-family="JetBrains Mono,monospace" font-size="9" fill="var(--blue)">R4 · r=131 · Lóbulo inf. ext.</text>
+          <!-- Círculo compás Radio 4 -->
+          <circle class="compass-circle" style="--compass-dur:2.0s"
+                  cx="371.788" cy="486.953" r="131.301"
+                  fill="none" stroke="var(--blue)" stroke-width="2.4" opacity="1"/>
+        </g>
+
+        <!-- ═══ STAGE 8: Radio 3 — Lóbulo inferior interior (cx=340.73, cy=483.54, r=105.45) ═══ -->
+        <!-- Capa 8: center (340.73,-483.54) arco a (446.19,-483.55) → r=105.45 -->
+        <g id="s8" class="cel">
+          <!-- Diagonales Capa 8: (725.35,-290.80)→(-116.87,-712.05) y (-106.54,-323.62)→(718.58,-618.04) -->
+          <line x1="725.352" y1="290.801" x2="-116.874" y2="712.046" stroke="var(--mauve)" stroke-width="1.5" stroke-dasharray="5 3"/>
+          <line x1="-106.544" y1="323.619" x2="718.578" y2="618.040" stroke="var(--mauve)" stroke-width="1.5" stroke-dasharray="5 3"/>
+          <!-- Centro -->
+          <circle cx="340.731" cy="483.540" r="3.5" fill="var(--mauve)" opacity="0.9"/>
+          <line x1="323.816" y1="483.540" x2="357.647" y2="483.540" stroke="var(--mauve)" stroke-width="1.5"/>
+          <line x1="340.673" y1="467.430" x2="340.790" y2="499.649" stroke="var(--mauve)" stroke-width="1.5"/>
+          <!-- Flecha etiqueta -->
+          <line x1="340.731" y1="483.540" x2="446.188" y2="483.540" stroke="var(--mauve)" stroke-width="2.2"/>
+          <polygon points="444,479 452,483 444,487" fill="var(--mauve)"/>
+          <text x="455" y="479" font-family="JetBrains Mono,monospace" font-size="9" fill="var(--mauve)">R3 · r=105 · Lóbulo inf. int.</text>
+          <!-- Círculo compás Radio 3 -->
+          <circle class="compass-circle" style="--compass-dur:2.0s"
+                  cx="340.731" cy="483.540" r="105.454"
+                  fill="none" stroke="var(--mauve)" stroke-width="2.4" opacity="1"/>
+        </g>
+
+        <!-- ═══ STAGE 9: Radio 2 — Lóbulo superior exterior (cx=306.04, cy=265.54, r=87.46) ═══ -->
+        <!-- Capa 9: ejes AI (306.08,-146.93)→(306.08,-618.23) y (52.87,-265.29)→(576.27,-265.29) -->
+        <!-- center (306.04,-265.54) arco a (393.50,-264.59) → r=87.46 -->
+        <g id="s9" class="cel">
+          <!-- Ejes de la capa 9 (eje vertical y horizontal) -->
+          <line x1="306.080" y1="146.926" x2="306.080" y2="618.225" stroke="var(--goldL)" stroke-width="1.5" stroke-dasharray="5 3"/>
+          <line x1="52.872"  y1="265.291" x2="576.274" y2="265.291" stroke="var(--goldL)" stroke-width="1.5" stroke-dasharray="5 3"/>
+          <!-- Centro -->
+          <circle cx="306.039" cy="265.541" r="3.5" fill="var(--goldL)" opacity="0.9"/>
+          <line x1="289.930" y1="265.480" x2="322.149" y2="265.600" stroke="var(--goldL)" stroke-width="1.5"/>
+          <line x1="305.980" y1="249.431" x2="306.098" y2="281.650" stroke="var(--goldL)" stroke-width="1.5"/>
+          <!-- Flecha etiqueta -->
+          <line x1="306.039" y1="265.541" x2="393.497" y2="265.541" stroke="var(--goldL)" stroke-width="2.2"/>
+          <polygon points="391,261 399,265 391,269" fill="var(--goldL)"/>
+          <text x="402" y="261" font-family="JetBrains Mono,monospace" font-size="9" fill="var(--goldL)">R2 · r=87 · Lóbulo sup. ext.</text>
+          <!-- Círculo compás Radio 2 -->
+          <circle class="compass-circle" style="--compass-dur:2.0s"
+                  cx="306.039" cy="265.541" r="87.458"
+                  fill="none" stroke="var(--goldL)" stroke-width="2.4" opacity="1"/>
+        </g>
+
+        <!-- ═══ STAGE 10: Radio 1 — Lóbulo superior interior (cx=328.51, cy=252.95, r=105.83) ═══ -->
+        <!-- Capa 10: diagonales AI (-107.71,-470.85)→(718.65,-58.84) y (737.79,-481.94)→(-90.76,-20.89) -->
+        <!-- center (328.51,-252.95) arco a (434.35,-252.95) → r=105.83 -->
+        <g id="s10" class="cel">
+          <!-- Diagonales Capa 10 -->
+          <line x1="-107.710" y1="470.847" x2="718.653" y2="58.837" stroke="var(--red2)" stroke-width="1.5" stroke-dasharray="5 3"/>
+          <line x1="737.793"  y1="481.936" x2="-90.765" y2="20.892"  stroke="var(--red2)" stroke-width="1.5" stroke-dasharray="5 3"/>
+          <!-- Centro -->
+          <circle cx="328.513" cy="252.948" r="3.5" fill="var(--red2)" opacity="0.9"/>
+          <line x1="312.404" y1="253.052" x2="344.623" y2="253.170" stroke="var(--red2)" stroke-width="1.5"/>
+          <line x1="328.454" y1="237.001" x2="328.572" y2="269.221" stroke="var(--red2)" stroke-width="1.5"/>
+          <!-- Flecha etiqueta -->
+          <line x1="328.513" y1="252.948" x2="434.350" y2="252.948" stroke="var(--red2)" stroke-width="2.2"/>
+          <polygon points="432,249 440,253 432,257" fill="var(--red2)"/>
+          <text x="443" y="249" font-family="JetBrains Mono,monospace" font-size="9" fill="var(--red2)">R1 · r=106 · Lóbulo sup. int.</text>
+          <!-- Círculo compás Radio 1 -->
+          <circle class="compass-circle" style="--compass-dur:2.0s"
+                  cx="328.513" cy="252.948" r="105.829"
+                  fill="none" stroke="var(--red2)" stroke-width="2.4" opacity="1"/>
+        </g>
+
+        <!-- ═══ STAGE 11: Secciones e intersecciones ═══ -->
+        <!-- Extraídas de Capa 11 exactamente, Y invertido -->
+        <g id="s11" class="cel">
+          <!-- Transversales verticales del asta (de Capa 11) -->
+          <!-- AI: (210.65,-165.30)→(210.65,-603.27) y (254.18,-167.30)→(254.18,-599.27) -->
+          <line x1="210.647" y1="165.301" x2="210.647" y2="603.268" stroke="var(--blue)" stroke-width="1.8"/>
+          <line x1="254.182" y1="167.301" x2="254.182" y2="599.268" stroke="var(--blue)" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <!-- Transversales horizontales -->
+          <!-- Línea base: (134.73,-618.04)→(426.89,-618.04) -->
+          <line x1="134.735" y1="618.042" x2="426.894" y2="618.042" stroke="var(--red)" stroke-width="1.8"/>
+          <!-- Inicio lóbulo inferior: (236.73,-589.53)→(360.26,-589.53) -->
+          <line x1="236.735" y1="589.533" x2="360.263" y2="589.533" stroke="var(--red)" stroke-width="1.8"/>
+          <!-- Tope lóbulo superior: (242.46,-177.49)→(341.38,-177.49) -->
+          <line x1="242.461" y1="177.491" x2="341.376" y2="177.491" stroke="var(--red)" stroke-width="1.8"/>
+          <!-- Junta de lóbulos inf: (241.82,-378.41)→(354.02,-378.41) -->
+          <line x1="241.822" y1="378.407" x2="354.023" y2="378.407" stroke="var(--red2)" stroke-width="2.0"/>
+          <!-- Junta de lóbulos sup: (241.16,-351.69)→(330.39,-351.69) -->
+          <line x1="241.161" y1="351.687" x2="330.389" y2="351.687" stroke="var(--red2)" stroke-width="1.8"/>
+          <!-- Cabeza: (134.73,-146.72)→(360.26,-146.72) -->
+          <line x1="134.735" y1="146.721" x2="360.263" y2="146.721" stroke="var(--red)" stroke-width="1.8"/>
+          <!-- Arco lóbulo inferior exterior: curva de capa 11 -->
+          <!-- AI: 344.82,-358.56 m ... 371.44,-355.83 c 443.48,-355.83 502.76,-415.11 502.76,-487.14 c ... 370.63,-618.06 -->
+          <path d="M344.819 358.558 C353.577 356.745 362.498 355.831 371.442 355.831
+                   C443.479 355.831 502.755 415.108 502.755 487.144
+                   C502.755 558.974 442.463 617.759 370.634 618.059"
+                fill="none" stroke="var(--red)" stroke-width="2.0"/>
+          <!-- Arco lóbulo superior exterior: AI (328.23,-147.08) c (386.42,-147.08 434.29,-194.95 434.29,-253.14) -->
+          <path d="M328.233 147.077 C386.416 147.077 434.293 194.955 434.293 253.138
+                   C434.293 304.991 396.267 349.621 345.071 357.853"
+                fill="none" stroke="var(--red)" stroke-width="2.0"/>
+          <!-- Arco interior lóbulo superior: (306.35,-177.38) c (354.06,-177.38 393.33,-216.64 393.33,-264.36) -->
+          <path d="M306.347 177.380 C354.063 177.380 393.328 216.645 393.328 264.361
+                   C393.328 312.077 354.063 351.342 306.347 351.342"
+                fill="none" stroke="var(--red2)" stroke-width="2.0"/>
+          <!-- Arco interior lóbulo inferior: (339.78,-378.16) c (340.04,-378.16 340.31,-378.16 340.58,-378.16) c (398.45,-378.16 446.08,-425.78 446.08,-483.65) -->
+          <path d="M339.777 378.159 C340.044 378.157 340.311 378.156 340.578 378.156
+                   C398.453 378.156 446.078 425.780 446.078 483.655
+                   C446.078 541.530 398.453 589.154 340.578 589.154"
+                fill="none" stroke="var(--red2)" stroke-width="2.0"/>
+          <!-- Serif inferior: AI (210.65,-571.33) c (210.49,-597.04 189.29,-618.11 163.58,-618.11) -->
+          <path d="M210.646 571.326 C210.491 597.038 189.293 618.107 163.581 618.107"
+                fill="none" stroke="var(--red2)" stroke-width="2.0"/>
+          <!-- Serif superior: AI (163.45,-146.83) c (163.49,-146.83 163.54,-146.83 163.58,-146.83) c (189.40,-146.83 210.65,-168.08 210.65,-193.90) -->
+          <path d="M163.452 146.831 C163.495 146.831 163.538 146.831 163.581 146.831
+                   C189.400 146.831 210.647 168.077 210.647 193.897"
+                fill="none" stroke="var(--red2)" stroke-width="2.0"/>
+        </g>
+
+        <!-- ═══ STAGE 12: Letra terminada ═══ -->
+        <!-- Paths exactos de Capa 12, Y invertido. Forma final de la B. -->
+        <g id="s12" class="cel">
+          <!-- Asta + lóbulo superior (path principal con conexión) -->
+          <path id="lf"
+            d="M371.442 355.831
+               C362.498 355.831 345.071 357.853 345.071 357.853
+               C396.267 349.621 434.293 304.991 434.293 253.138
+               C434.293 194.955 386.416 147.077 328.233 147.077
+               L324.351 146.721
+               L163.431 146.721
+               L163.452 146.831
+               C163.495 146.831 163.538 146.831 163.581 146.831
+               C189.400 146.831 210.647 168.077 210.647 193.896
+               L210.647 571.326
+               C210.495 596.216 190.626 616.755 166.032 618.042
+               L370.634 618.059
+               C442.463 617.759 502.755 558.974 502.755 487.144
+               C502.755 415.108 443.479 355.831 371.442 355.831 Z
+               M254.182 177.489
+               C280.376 177.491 306.347 177.380 306.347 177.380
+               C354.063 177.380 393.328 216.645 393.328 264.361
+               C393.328 312.077 354.063 351.342 306.347 351.342
+               L302.438 351.687 L254.111 351.687
+               L254.182 217.415 L254.182 177.489 Z
+               M340.578 589.154
+               L254.066 589.532 L254.032 378.407
+               C340.311 378.156 340.578 378.156 340.578 378.156
+               C398.453 378.156 446.078 425.780 446.078 483.655
+               C446.078 541.530 398.453 589.154 340.578 589.154 Z"
+            fill="var(--pink)" fill-opacity="0" stroke="none"
+            style="transition:fill-opacity 1.2s ease"/>
+        </g>
+
+        <!-- ═══ HOTSPOTS — visibles en steps 12+ ═══ -->
+        <g id="hs" style="display:none">
+          <g class="hotspot" data-title="Asta (Stem)" data-desc="Trazo vertical grueso que sostiene la B. Va de la serifa superior a la inferior. El grosor refleja la inclinación del cálamo romano.">
+            <circle cx="187" cy="382" r="10" fill="rgba(212,168,83,0.1)" class="hs-r" stroke="#d4a853"/>
+            <circle cx="187" cy="382" r="4" fill="#d4a853" class="hs-p"/>
+          </g>
+          <g class="hotspot" data-title="Lóbulo Superior" data-desc="Panza superior cerrada. Radio exterior r=87, interior r=106. Siempre menor que el lóbulo inferior — canon de Durero y Pacioli.">
+            <circle cx="340" cy="264" r="10" fill="rgba(196,121,91,0.1)" class="hs-r" stroke="#c4795b"/>
+            <circle cx="340" cy="264" r="4" fill="#c4795b" class="hs-p"/>
+          </g>
+          <g class="hotspot" data-title="Lóbulo Inferior" data-desc="Panza inferior cerrada. Radio exterior r=131, interior r=105. Mayor que el superior. La junta de ambos lóbulos cae al 55% de la altura.">
+            <circle cx="400" cy="487" r="10" fill="rgba(61,168,245,0.1)" class="hs-r" stroke="#3da8f5"/>
+            <circle cx="400" cy="487" r="4" fill="#3da8f5" class="hs-p"/>
+          </g>
+          <g class="hotspot" data-title="Contrapunzón Superior" data-desc="Espacio interior cerrado del lóbulo superior. Ojo activo que define el ritmo óptico y la legibilidad de la B.">
+            <circle cx="310" cy="265" r="10" fill="rgba(139,107,174,0.1)" class="hs-r" stroke="#8b6bae"/>
+            <circle cx="310" cy="265" r="4" fill="#8b6bae" class="hs-p"/>
+          </g>
+          <g class="hotspot" data-title="Contrapunzón Inferior" data-desc="Espacio interior cerrado del lóbulo inferior. Más amplio que el superior, equilibra el peso visual de la B.">
+            <circle cx="350" cy="487" r="10" fill="rgba(196,91,91,0.1)" class="hs-r" stroke="#c45b5b"/>
+            <circle cx="350" cy="487" r="4" fill="#c45b5b" class="hs-p"/>
+          </g>
+          <g class="hotspot" data-title="Junta de Lóbulos (55%)" data-desc="Punto de encuentro de los dos lóbulos. Cae al 55% de la altura total — no en el centro — lo que da mayor peso al lóbulo inferior.">
+            <circle cx="254" cy="365" r="10" fill="rgba(74,158,142,0.1)" class="hs-r" stroke="#4a9e8e"/>
+            <circle cx="254" cy="365" r="4" fill="#4a9e8e" class="hs-p"/>
+          </g>
+          <g class="hotspot" data-title="Serifa Superior (R5, r=47)" data-desc="Remate bilateral curvado en la cabeza del asta. Cartela definida por el Radio 5 (r=47). Característica clave de la Capitalis Monumentalis.">
+            <circle cx="187" cy="168" r="10" fill="rgba(107,158,74,0.1)" class="hs-r" stroke="#6b9e4a"/>
+            <circle cx="187" cy="168" r="4" fill="#6b9e4a" class="hs-p"/>
+          </g>
+          <g class="hotspot" data-title="Serifa Inferior (R6, r=47)" data-desc="Remate bilateral curvado en la base del asta. Simétrico al superior. Mismo Radio 6 (r=47). Asienta la B sobre la línea de base.">
+            <circle cx="187" cy="598" r="10" fill="rgba(232,165,67,0.1)" class="hs-r" stroke="#e8a543"/>
+            <circle cx="187" cy="598" r="4" fill="#e8a543" class="hs-p"/>
+          </g>
+          <!-- Línea base referencia -->
+          <line x1="100" y1="618.04" x2="540" y2="618.04"
+                stroke="#e8a543" stroke-width="1.5" stroke-dasharray="4 3"/>
+        </g>
+
+      </svg>
+    </div><!-- /#cw -->
+
+    <div class="progress-c"><div class="progress-f" id="pb" style="width:0%"></div></div>
+    <div class="ctrl-row">
+      <button class="btn" id="resetBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15"/></svg>Reiniciar</button>
+      <button class="btn" id="bP" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>Ant</button>
+      <button class="btn active" id="bN" >Sig<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>
+      <button class="btn" id="bAP" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>Auto</button>
+      <button class="btn" id="bAn" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Anatomía</button>
+      <button class="btn" id="printBtn1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>PDF</button>
+    </div>
+    <div class="speed-ctrl">
+      <span class="speed-lbl">Velocidad:</span>
+      <input type="range" class="speed-slider" id="spd" min="1000" max="8000" value="3500" step="250" >
+      <span class="speed-val" id="spdV">3.5s</span>
+    </div>
+  </div>
+
+  <aside class="sidebar">
+    <div class="s-sec"><div class="s-title">Secuencia de Construcción</div><div id="sl"></div></div>
+    <div class="s-sec" id="anSec" style="display:none">
+      <div class="s-title">Anatomía de la Letra B</div>
+      <ul class="anat-list" id="anL"></ul>
+    </div>
+  </aside>
+</div>
+
+<div class="tip" id="tip"><div class="tip-t" id="tpT"></div><div class="tip-d" id="tpD"></div></div>
+
+<!-- EVALUACIÓN -->
+<section class="form-sec" id="formSec">
+  <h2>Evaluación — Geometría de la B Romana Clásica</h2>
+  <p class="fsub">Responde sobre las partes y el proceso de construcción geométrica de la B mayúscula.</p>
+  <div class="fgrid">
+    <div class="ff"><label>Nombre</label><input type="text" id="fN" placeholder="Tu nombre"></div>
+    <div class="ff"><label>Apellido</label><input type="text" id="fA" placeholder="Tu apellido"></div>
+    <div class="ff"><label>Correo electrónico</label><input type="email" id="fE" placeholder="correo@ejemplo.com"></div>
+  </div>
+
+  <div class="qb"><label class="ql"><span class="qn">P1.</span> ¿Cuál es la primera estructura geométrica que se traza en la B?</label>
+    <div class="qo">
+      <label class="qopt"><input type="radio" name="q1" value="a" onchange="chk(1,'b')"> a) El cuadrado exterior de apoyo</label>
+      <label class="qopt"><input type="radio" name="q1" value="b" onchange="chk(1,'b')"> b) El cuadrado principal (caja tipográfica)</label>
+      <label class="qopt"><input type="radio" name="q1" value="c" onchange="chk(1,'b')"> c) Los círculos de los lóbulos</label>
+      <label class="qopt"><input type="radio" name="q1" value="d" onchange="chk(1,'b')"> d) El trazo del asta vertical</label>
+    </div><div class="qfb" id="fb1"></div>
+  </div>
+
+  <div class="qb"><label class="ql"><span class="qn">P2.</span> En la B romana, ¿qué relación de tamaño existe entre los dos lóbulos?</label>
+    <div class="qo">
+      <label class="qopt"><input type="radio" name="q2" value="a" onchange="chk(2,'b')"> a) El lóbulo superior (r=131) es mayor que el inferior (r=87)</label>
+      <label class="qopt"><input type="radio" name="q2" value="b" onchange="chk(2,'b')"> b) El lóbulo inferior (r=131) es mayor que el superior (r=87)</label>
+      <label class="qopt"><input type="radio" name="q2" value="c" onchange="chk(2,'b')"> c) Ambos lóbulos tienen el mismo radio de curvatura</label>
+      <label class="qopt"><input type="radio" name="q2" value="d" onchange="chk(2,'b')"> d) El tamaño varía según el diseñador</label>
+    </div><div class="qfb" id="fb2"></div>
+  </div>
+
+  <div class="qb"><label class="ql"><span class="qn">P3.</span> ¿Cuántos radios de circunferencia intervienen en la construcción de la B y a qué corresponden?</label>
+    <div class="qo">
+      <label class="qopt"><input type="radio" name="q3" value="a" onchange="chk(3,'c')"> a) 2 radios: uno por cada lóbulo exterior</label>
+      <label class="qopt"><input type="radio" name="q3" value="b" onchange="chk(3,'c')"> b) 4 radios: dos para serifas y dos para lóbulos</label>
+      <label class="qopt"><input type="radio" name="q3" value="c" onchange="chk(3,'c')"> c) 6 radios: R5/R6 para serifas, R4/R2 para lóbulos exteriores, R3/R1 para contrapunzones</label>
+      <label class="qopt"><input type="radio" name="q3" value="d" onchange="chk(3,'c')"> d) 8 radios: uno por cada curva visible de la B</label>
+    </div><div class="qfb" id="fb3"></div>
+  </div>
+
+  <div class="qb"><label class="ql"><span class="qn">P4.</span> ¿A qué altura aproximada cae la junta de los dos lóbulos en la B?</label>
+    <div class="qo">
+      <label class="qopt"><input type="radio" name="q4" value="a" onchange="chk(4,'c')"> a) Al 30% de la altura total</label>
+      <label class="qopt"><input type="radio" name="q4" value="b" onchange="chk(4,'c')"> b) Exactamente en el centro (50%)</label>
+      <label class="qopt"><input type="radio" name="q4" value="c" onchange="chk(4,'c')"> c) Al 55% de la altura total</label>
+      <label class="qopt"><input type="radio" name="q4" value="d" onchange="chk(4,'c')"> d) Al 70% de la altura total</label>
+    </div><div class="qfb" id="fb4"></div>
+  </div>
+
+  <div class="qb"><label class="ql"><span class="qn">P5.</span> ¿Qué son los contrapunzones de la B y por qué son fundamentales para su legibilidad?</label>
+    <div class="ff"><textarea name="q5" rows="3" placeholder="Tu respuesta..."></textarea></div>
+  </div>
+  <div class="qb"><label class="ql"><span class="qn">P6.</span> Explica por qué se traza el cuadrado principal antes que el cuadrado exterior de apoyo y los radios.</label>
+    <div class="ff"><textarea name="q6" rows="3" placeholder="Tu respuesta..."></textarea></div>
+  </div>
+  <div class="qb"><label class="ql"><span class="qn">P7.</span> ¿Qué diferencia formal existe entre la serifa del asta y el terminal de los lóbulos en la B romana?</label>
+    <div class="ff"><textarea name="q7" rows="3" placeholder="Tu respuesta..."></textarea></div>
+  </div>
+  <div class="qb"><label class="ql"><span class="qn">P8.</span> ¿Qué relación encuentras entre la proporción de los lóbulos de la B y los principios de proporción del arte clásico grecolatino?</label>
+    <div class="ff"><textarea name="q8" rows="3" placeholder="Tu respuesta..."></textarea></div>
+  </div>
+
+  <div class="fa">
+    <button class="fbtn pri" id="sendBtn">📧 Enviar por correo</button>
+    <button class="fbtn sec" id="printBtn2">🖨️ Imprimir / PDF</button>
+    <button class="fbtn sec" id="clearBtn">🗑️ Limpiar</button>
+  </div>
+</section>
+
+<footer class="footer">
+  <a href="/cdn-cgi/l/email-protection#ea89dbd8dbd9d3aa9f9e9ac48f8e9fc49a8f">d3magindesign</a> · Mg. Mario Rafael Quiroz Martínez · Tipografía · 2026-I
+</footer>
+
+<div class="install-banner" id="installBanner">
+  <span style="font-size:12px;color:var(--t1)">📲 Instalar como app</span>
+  <button class="ibtn" id="installBtn">Instalar</button>
+  <button class="iclose" id="closeBanner">&times;</button>
+</div>
+
+<script>
+
+window.__cfDecodeEmail = window.__cfDecodeEmail || function(e) {
+  var r='', n=parseInt(e.substr(0,2),16), t, i=2;
+  for(;i<e.length;i+=2){t=parseInt(e.substr(i,2),16)^n;r+=String.fromCharCode(t);}
+  return r;
+};
+</script>
+<script>
+
+// ═══════════════════════════════════════════════════════
+// 12 ETAPAS — basadas en las 12 capas del archivo .ai
+// ═══════════════════════════════════════════════════════
+const STEPS=[
+  {id:1,  t:'Cuadrado principal',          d:'Caja tipográfica 471×471 u. Módulo canónico de la B.',           c:'#ee9f48'},
+  {id:2,  t:'Modulación interna',          d:'Marcas de proporción en los 4 lados del cuadrado principal.',    c:'#836429'},
+  {id:3,  t:'Cuadrado exterior de apoyo',  d:'Marco exterior con cruces en las 4 esquinas. Límites máximos.',  c:'#b9672a'},
+  {id:4,  t:'Modulación externa',          d:'Marcas externas: esquinas y lados del cuadrado exterior.',       c:'#dd2730'},
+  {id:5,  t:'Radio 6 — Serif inferior',    d:'r=47 · Curvatura de la cartela en la serifa base del asta.',    c:'#1a905c'},
+  {id:6,  t:'Radio 5 — Serif superior',    d:'r=47 · Curvatura de la cartela en la serifa cabeza del asta.',  c:'#ee9f48'},
+  {id:7,  t:'Radio 4 — Lóbulo inf. ext.',  d:'r=131 · Arco exterior del lóbulo inferior (el mayor).',         c:'#3da8f5'},
+  {id:8,  t:'Radio 3 — Lóbulo inf. int.',  d:'r=105 · Contrapunzón interior del lóbulo inferior.',            c:'#c97adb'},
+  {id:9,  t:'Radio 2 — Lóbulo sup. ext.',  d:'r=87 · Arco exterior del lóbulo superior.',                     c:'#f0c95c'},
+  {id:10, t:'Radio 1 — Lóbulo sup. int.',  d:'r=106 · Contrapunzón interior del lóbulo superior.',            c:'#ee3130'},
+  {id:11, t:'Secciones e intersecciones',  d:'Transversales, arcos y serifas. Anatomía completa de la B.',    c:'#dd2730'},
+  {id:12, t:'Letra terminada',             d:'Forma final de la B. La construcción se desvanece.',             c:'#f8b0b5'}
+];
+
+const ANAT=[
+  {l:'Asta (Stem)',           d:'Trazo vertical principal',                c:'#d4a853'},
+  {l:'Lóbulo Superior',       d:'Panza superior (r exterior=87)',          c:'#c4795b'},
+  {l:'Lóbulo Inferior',       d:'Panza inferior mayor (r exterior=131)',   c:'#3da8f5'},
+  {l:'Contrapunzón Sup.',     d:'Ojo interior superior',                   c:'#8b6bae'},
+  {l:'Contrapunzón Inf.',     d:'Ojo interior inferior (mayor)',           c:'#c45b5b'},
+  {l:'Junta de Lóbulos (55%)',d:'Unión al 55% de la altura total',        c:'#4a9e8e'},
+  {l:'Serifa Superior (R5)',  d:'Cartela bilateral r=47 — cabeza del asta',c:'#6b9e4a'},
+  {l:'Serifa Inferior (R6)',  d:'Cartela bilateral r=47 — base del asta',  c:'#e8a543'}
+];
+
+const TOTAL=12;
+let step=0, apI=null, anatOn=false, lensOn=false, lensZ=3, spd=3500;
+const $=id=>document.getElementById(id);
+
+// ═══ FEEDBACK ═══
+const ANSWERS={1:'b',2:'b',3:'c',4:'c'};
+const FEEDBACK={
+  1:{
+    ok:'✓ Correcto. El cuadrado principal (471×471 u.) es siempre el primer trazado — establece el módulo proporcional canónico del que derivan los dos cuadrados de apoyo, los 6 radios y la forma de la B.',
+    err:'✗ Incorrecto. La respuesta correcta es b) El cuadrado principal — es la caja tipográfica base, el primer elemento de toda construcción en la Capitalis Monumentalis.'
+  },
+  2:{
+    ok:'✓ Correcto. El lóbulo inferior tiene r=131 y el superior r=87. Esta asimetría (inferior > superior) es un canon establecido por Durero y Pacioli que da estabilidad visual a la B.',
+    err:'✗ Incorrecto. La respuesta correcta es b) — el lóbulo inferior (r=131) es siempre mayor que el superior (r=87). Si fueran iguales, la B resultaría inestable visualmente.'
+  },
+  3:{
+    ok:'✓ Correcto. La B usa 6 radios: R5 y R6 (r=47) para las serifas del asta, R4 (r=131) y R2 (r=87) para los lóbulos exteriores, R3 (r=105) y R1 (r=106) para los contrapunzones interiores.',
+    err:'✗ Incorrecto. La respuesta correcta es c) — 6 radios en total. Esto es lo que hace de la B una de las letras más complejas geométricamente del alfabeto romano clásico.'
+  },
+  4:{
+    ok:'✓ Correcto. La junta de los lóbulos cae al 55% de la altura (no en el centro exacto). Esto hace que el lóbulo inferior resulte mayor y la B tenga mayor estabilidad visual — principio fundamental del canon romano.',
+    err:'✗ Incorrecto. La respuesta correcta es c) Al 55% de la altura. Si cayera exactamente al 50%, los lóbulos serían iguales, lo cual contradice el canon de Durero y Pacioli.'
+  }
+};
+
+function chk(n,correct){
+  const sel=document.querySelector(`input[name="q${n}"]:checked`);
+  const fb=$('fb'+n);
+  if(!sel||!fb)return;
+  const isOk=sel.value===correct;
+  fb.textContent=isOk?FEEDBACK[n].ok:FEEDBACK[n].err;
+  fb.className='qfb '+(isOk?'ok':'err');
+}
+
+// ═══ INIT ═══
+function init(){
+  $('sl').innerHTML=STEPS.map(s=>
+    `<button class="step-btn" id="sb${s.id}" data-step="${s.id}">
+      <span class="sn">${s.id}</span>
+      <div><div class="st">${s.t}</div><div class="sd">${s.d}</div></div>
+    </button>`
+  ).join('');
+  $('sl').addEventListener('click', function(e){
+    var btn = e.target.closest('[data-step]');
+    if (btn) go(parseInt(btn.dataset.step));
+  });
+  $('anL').innerHTML=ANAT.map(a=>
+    `<li class="anat-item" onmouseenter="hlA('${a.l.split(' ')[0]}')" onmouseleave="unH()">
+      <span class="anat-dot" style="background:${a.c}"></span>
+      <div><div class="anat-label">${a.l}</div><div class="anat-desc">${a.d}</div></div>
+    </li>`
+  ).join('');
+  document.querySelectorAll('.hotspot').forEach(h=>{
+    h.addEventListener('mouseenter',()=>showTip(h));
+    h.addEventListener('mouseleave',()=>$('tip').classList.remove('on'));
+    h.addEventListener('touchstart',e=>{e.preventDefault();showTip(h);setTimeout(()=>$('tip').classList.remove('on'),3500);});
+  });
+  setupMag();
+  upd();
+  // ── Button listeners (no inline onclick) ──────────────────────
+  function sa(id, fn) { var el = $(id); if (el) el.addEventListener('click', fn); }
+  sa('zoomOutBtn', function(){ chZoom(-1); });
+  sa('lensBtn',    function(){ togLens(); });
+  sa('zoomInBtn',  function(){ chZoom(1); });
+  sa('resetBtn',   function(){ resetAll(); });
+  sa('bP',         function(){ prev(); });
+  sa('bN',         function(){ next(); });
+  sa('bAP',        function(){ togAP(); });
+  sa('bAn',        function(){ togAnat(); });
+  sa('printBtn1',  function(){ window.print(); });
+  sa('sendBtn',    function(){ sendForm(); });
+  sa('printBtn2',  function(){ window.print(); });
+  sa('clearBtn',   function(){ clearForm(); });
+  sa('closeBanner',function(){ $('installBanner').style.display='none'; });
+  var spdEl = $('spd');
+  if (spdEl) spdEl.addEventListener('input', function(){ updSpd(); });
+}
+
+function showTip(h){
+  const r=h.getBoundingClientRect();
+  $('tpT').textContent=h.dataset.title;
+  $('tpD').textContent=h.dataset.desc;
+  const t=$('tip');t.classList.add('on');
+  t.style.left=Math.min(r.right+8,innerWidth-250)+'px';
+  t.style.top=Math.max(r.top-10,8)+'px';
+}
+function hlA(w){const h=[...document.querySelectorAll('.hotspot')].find(x=>x.dataset.title.includes(w));if(h)showTip(h);}
+function unH(){$('tip').classList.remove('on');}
+
+// ═══ NAV ═══
+function go(s){if(apI)stopAP();step=s;upd();}
+function next(){if(step<TOTAL){step++;upd();}}
+function prev(){if(step>0){step--;upd();}}
+function resetAll(){if(apI)stopAP();step=0;upd();}
+
+function togAP(){apI?stopAP():startAP();}
+function startAP(){
+  $('bAP').classList.add('active');
+  $('bAP').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>Pausa';
+  if(step>=TOTAL)step=0;
+  apI=setInterval(()=>{if(step<TOTAL){step++;upd();}else stopAP();},spd);
+}
+function stopAP(){
+  clearInterval(apI);apI=null;
+  $('bAP').classList.remove('active');
+  $('bAP').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>Auto';
+}
+function updSpd(){spd=parseInt($('spd').value);$('spdV').textContent=(spd/1000).toFixed(1)+'s';if(apI){stopAP();startAP();}}
+
+function togAnat(){
+  anatOn=!anatOn;
+  $('bAn').classList.toggle('active',anatOn);
+  $('anSec').style.display=anatOn?'block':'none';
+  $('hs').style.display=anatOn?'block':'none';
+  if(!anatOn)$('tip').classList.remove('on');
+}
+
+// ═══ COMPASS ═══
+function triggerCompass(stageId){
+  const circles=document.querySelectorAll(`#s${stageId} .compass-circle`);
+  circles.forEach(c=>{
+    c.classList.remove('drawing');
+    void c.offsetWidth;
+    c.classList.add('drawing');
+  });
+}
+
+// ═══ ANIMATION ═══
+function animIn(el,stageId){
+  const ch=el.querySelectorAll('line,rect,circle:not(.compass-circle),path,polygon,text');
+  ch.forEach((c,i)=>{
+    c.style.opacity='0';
+    setTimeout(()=>{
+      c.style.transition=`opacity ${0.3+i*0.02}s ease`;
+      c.style.opacity='';
+      if((c.tagName==='line'||c.tagName==='path')&&c.getTotalLength){
+        try{
+          const l=c.getTotalLength();
+          c.style.strokeDasharray=l;c.style.strokeDashoffset=l;
+          c.style.transition=`stroke-dashoffset ${0.5+i*0.03}s ease,opacity .3s ease`;
+          requestAnimationFrame(()=>c.style.strokeDashoffset='0');
+        }catch(e){}
+      }
+    },i*30);
+  });
+  if([5,6,7,8,9,10].includes(stageId)){
+    setTimeout(()=>triggerCompass(stageId),ch.length*30+200);
+  }
+}
+
+// ═══ UPD ═══
+function upd(){
+  $('stageLabel').textContent=step===0
+    ?'Etapa 0 / 12 — Presione «Sig» para iniciar'
+    :`Etapa ${step} / 12 — ${STEPS[step-1].t}`;
+  $('pb').style.width=(step/TOTAL*100)+'%';
+
+  // Ghost
+  const gh=document.getElementById('letterGhost');
+  gh.style.fillOpacity  =step===0?'0.10':step<12?'0.04':'0';
+  gh.style.strokeOpacity=step===0?'0.18':step<12?'0.06':'0';
+
+  if(step===12){
+    // Ocultar stages 1-10, mantener 11 y 12
+    for(let i=1;i<=10;i++){
+      const e=$('s'+i);
+      if(e){
+        e.classList.remove('vis');
+        e.querySelectorAll('line,rect,circle,path,polygon,text').forEach(c=>{
+          c.style.strokeDasharray='';c.style.strokeDashoffset='';c.style.transition='';
+        });
+      }
+    }
+    // s11 (secciones) se desvanece sutilmente al 15%
+    const s11=$('s11');
+    if(s11){s11.classList.add('vis');s11.style.opacity='0.12';}
+    const s12=$('s12');
+    if(s12&&!s12.classList.contains('vis'))s12.classList.add('vis');
+    $('lf').style.transition='fill-opacity 1.2s ease';
+    $('lf').style.fillOpacity='0.6';
+    if(!anatOn){anatOn=true;$('bAn').classList.add('active');$('anSec').style.display='block';$('hs').style.display='block';}
+    updBtns();return;
+  }
+
+  for(let i=1;i<=11;i++){
+    const e=$('s'+i);if(!e)continue;
+    if(i<=step){
+      if(!e.classList.contains('vis')){e.classList.add('vis');if(i===step)animIn(e,i);}
+      e.style.opacity='';
+    }else{
+      e.classList.remove('vis');
+      e.querySelectorAll('line,rect,circle,path,polygon,text').forEach(c=>{
+        c.style.strokeDasharray='';c.style.strokeDashoffset='';c.style.transition='';
+      });
+      e.querySelectorAll('.compass-circle').forEach(c=>c.classList.remove('drawing'));
+      e.style.opacity='';
+    }
+  }
+
+  if(step===11){
+    const s12=$('s12');
+    if(s12&&!s12.classList.contains('vis'))s12.classList.add('vis');
+    setTimeout(()=>{$('lf').style.transition='fill-opacity 1.2s ease';$('lf').style.fillOpacity='0.5';},300);
+    if(!anatOn){anatOn=true;$('bAn').classList.add('active');$('anSec').style.display='block';$('hs').style.display='block';}
+  }else if(step<11){
+    const s12=$('s12');
+    if(s12){s12.classList.remove('vis');}
+    $('lf').style.fillOpacity='0';$('lf').style.transition='';
+  }
+
+  updBtns();
+}
+
+function updBtns(){
+  document.querySelectorAll('.step-btn').forEach((b,i)=>{
+    b.classList.remove('active','completed');
+    if(i+1===step){b.classList.add('active');b.scrollIntoView({behavior:'smooth',block:'nearest'});}
+    else if(i+1<step)b.classList.add('completed');
+  });
+}
+
+// ═══ MAGNIFIER ═══
+const MAG_SZ=220;
+function togLens(){
+  lensOn=!lensOn;
+  $('lensBtn').classList.toggle('active',lensOn);
+  $('mag').style.display=lensOn?'block':'none';
+  $('cw').style.cursor=lensOn?'none':'crosshair';
+  document.querySelectorAll('.zoom-btn').forEach(b=>b.classList.toggle('show',lensOn));
+  if(!lensOn){$('magI').innerHTML='';}
+}
+function chZoom(d){lensZ=Math.max(2,Math.min(8,lensZ+d));$('magL').textContent='×'+lensZ;}
+function refreshMag(){}
+
+function setupMag(){
+  const cw=$('cw'),mag=$('mag'),half=MAG_SZ/2;
+  let rafId=null;
+  cw.addEventListener('mousemove',e=>{
+    if(!lensOn)return;
+    if(rafId)cancelAnimationFrame(rafId);
+    rafId=requestAnimationFrame(()=>{
+      const wr=cw.getBoundingClientRect();
+      const mx=e.clientX-wr.left,my=e.clientY-wr.top;
+      mag.style.left=(mx-half)+'px';mag.style.top=(my-half)+'px';
+      const svgEl=$('svg'),svgRect=svgEl.getBoundingClientRect();
+      const relX=e.clientX-svgRect.left,relY=e.clientY-svgRect.top;
+      $('magI').style.transform=`translate(${half-relX*lensZ}px,${half-relY*lensZ}px) scale(${lensZ})`;
+      $('magI').style.transformOrigin='0 0';
+      $('magI').style.width=svgRect.width+'px';
+      $('magI').style.height=svgRect.height+'px';
+      if(!$('magI').querySelector('svg')){
+        const clone=svgEl.cloneNode(true);
+        clone.removeAttribute('id');
+        clone.style.cssText=`width:${svgRect.width}px;height:${svgRect.height}px;display:block;`;
+        $('magI').innerHTML='';$('magI').appendChild(clone);
+      }
+    });
+  });
+  cw.addEventListener('mouseleave',()=>{if(lensOn)mag.style.display='none';});
+  cw.addEventListener('mouseenter',()=>{if(lensOn){mag.style.display='block';$('magI').innerHTML='';}});
+}
+
+// ═══ FORM ═══
+function sendForm(){
+  const n=$('fN').value||'',a=$('fA').value||'',em=$('fE').value||'';
+  let body=`Evaluación — Geometría Letra B Romana Clásica\n\nEstudiante: ${n} ${a}\nCorreo: ${em}\n\n`;
+  for(let i=1;i<=4;i++){const s=document.querySelector(`input[name="q${i}"]:checked`);body+=`P${i}: ${s?s.value:'—'}\n`;}
+  for(let i=5;i<=8;i++){const t=document.querySelector(`textarea[name="q${i}"]`);body+=`P${i}: ${t?t.value:'—'}\n`;}
+  location.href=`mailto:c12139@utp.edu.pe?cc=${encodeURIComponent(em)}&subject=${encodeURIComponent('Evaluación Geometría Letra B Romana - '+n+' '+a)}&body=${encodeURIComponent(body)}`;
+}
+function clearForm(){
+  $('fN').value='';$('fA').value='';$('fE').value='';
+  document.querySelectorAll('input[type="radio"]').forEach(r=>r.checked=false);
+  document.querySelectorAll('textarea').forEach(t=>t.value='');
+  document.querySelectorAll('.qfb').forEach(f=>{f.textContent='';f.className='qfb';});
+}
+
+// ═══ KEYBOARD ═══
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;
+  if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();next();}
+  if(e.key==='ArrowLeft'){e.preventDefault();prev();}
+  if(e.key==='r'||e.key==='R')resetAll();
+  if(e.key==='a'||e.key==='A')togAnat();
+  if(e.key==='p'||e.key==='P')togAP();
+  if(e.key==='l'||e.key==='L')togLens();
+});
+
+// ═══ PWA ═══
+(function initPWA(){
+  const manifest={name:'Geometría Letra B Romana Clásica',short_name:'Letra B Romana',start_url:location.href,display:'standalone',background_color:'#0d0f14',theme_color:'#0d0f14',description:'Construcción geométrica interactiva de la B mayúscula — Capitalis Monumentalis',icons:[{src:'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect fill="%230d0f14" width="100" height="100" rx="20"/><text x="50" y="72" text-anchor="middle" font-size="60" font-family="serif" fill="%23d4a853">B</text></svg>',sizes:'any',type:'image/svg+xml'}]};
+  const mBlob=new Blob([JSON.stringify(manifest)],{type:'application/json'});
+  $('pwaManifest').href=URL.createObjectURL(mBlob);
+  const swCode=`const CACHE='letra-b-v2';self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['/']).then(()=>self.skipWaiting()))));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));self.addEventListener('fetch',e=>{e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)));});`;
+  if('serviceWorker' in navigator){const swBlob=new Blob([swCode],{type:'application/javascript'});navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(()=>{});}
+  let deferredPrompt;
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('installBanner').style.display='flex';});
+  $('installBtn').addEventListener('click',()=>{if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(()=>{deferredPrompt=null;$('installBanner').style.display='none';});}});
+})();
+
+init();
+</script>
+</body>
+</html>
